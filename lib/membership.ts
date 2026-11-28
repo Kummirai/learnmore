@@ -3,7 +3,7 @@
  *
  * Written in two places so every kind of form can read it:
  *  - a cookie, so server components can prefill during SSR (the join form)
- *  - localStorage, so client components can read it directly (the quiz)
+ *  - localStorage, so client components can read it directly (join forms)
  *
  * The authoritative record lives in MongoDB (`club_join_applications`); this
  * is only the local copy used to fill in forms we have already been told.

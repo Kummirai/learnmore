@@ -39,7 +39,6 @@ export const metadata: Metadata = {
     "community clubs",
     "free clubs",
     "Bible study",
-    "Bible quiz",
     "season guides",
     "prayer times",
     "youth groups",

@@ -2,7 +2,7 @@
  * Supabase server-side client for RelateWorld.
  *
  * The website and the mobile app share the SAME Supabase project so club
- * ownership, quiz content and leaderboards are one source of truth. Env values
+ * ownership and reading content are one source of truth. Env values
  * are copied from the mobile app's
  * `EXPO_PUBLIC_SUPABASE_URL`/`EXPO_PUBLIC_SUPABASE_ANON_KEY` into the website's
  * `.env.local` as `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
