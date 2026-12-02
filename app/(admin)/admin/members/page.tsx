@@ -1,8 +1,8 @@
 "use client";
 
 import {useCallback, useEffect, useMemo, useState} from "react";
-import {LuSearch, LuShieldCheck, LuUsers} from "react-icons/lu";
-import {AdminHeader, Badge, Field, Select} from "@/components/admin/ui";
+import {LuSearch, LuShieldCheck, LuTrash2, LuUsers} from "react-icons/lu";
+import {AdminHeader, Badge, Button, Field, Select} from "@/components/admin/ui";
 import {useAuth} from "@/components/AuthProvider";
 
 type Member = {
@@ -88,6 +88,31 @@ export default function AdminMembersPage() {
             await load();
         } catch {
             setError("Couldn't change that role.");
+        } finally {
+            setBusyId(null);
+        }
+    };
+
+    const removeMember = async (member: Member) => {
+        if (!window.confirm(`Delete ${member.name}'s account permanently? This cannot be undone.`)) return;
+        setBusyId(member.id);
+        setError("");
+        setBanner("");
+        try {
+            const res = await fetch("/api/admin/users", {
+                method: "DELETE",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({userId: member.id}),
+            });
+            const json = await res.json().catch(() => null);
+            if (!res.ok) {
+                setError(typeof json?.error === "string" ? json.error : "Couldn't delete that account.");
+                return;
+            }
+            setBanner(`${member.name}'s account was deleted.`);
+            await load();
+        } catch {
+            setError("Couldn't delete that account.");
         } finally {
             setBusyId(null);
         }
@@ -183,7 +208,7 @@ export default function AdminMembersPage() {
                                             : ""}
                                     </p>
                                 </div>
-                                <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
+                                <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
                                     <Badge tone={ROLE_TONE[m.role] ?? "slate"}>{m.role}</Badge>
                                     <Select
                                         aria-label={`Role for ${m.name}`}
@@ -199,6 +224,14 @@ export default function AdminMembersPage() {
                                             </option>
                                         ))}
                                     </Select>
+                                    <Button
+                                        variant="danger"
+                                        disabled={busyId === m.id || isSelf}
+                                        title={isSelf ? "You can't delete your own account here" : `Delete ${m.name}'s account`}
+                                        onClick={() => removeMember(m)}
+                                    >
+                                        <LuTrash2/> Delete
+                                    </Button>
                                 </div>
                             </div>
                         );
