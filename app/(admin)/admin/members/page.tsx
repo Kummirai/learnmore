@@ -31,6 +31,7 @@ export default function AdminMembersPage() {
     const [error, setError] = useState("");
     const [banner, setBanner] = useState("");
     const [busyId, setBusyId] = useState<string | null>(null);
+    const [busyAction, setBusyAction] = useState<"role" | "delete" | null>(null);
 
     const load = useCallback(async () => {
         try {
@@ -71,6 +72,7 @@ export default function AdminMembersPage() {
     const changeRole = async (member: Member, role: string) => {
         if (role === member.role) return;
         setBusyId(member.id);
+        setBusyAction("role");
         setError("");
         setBanner("");
         try {
@@ -90,12 +92,14 @@ export default function AdminMembersPage() {
             setError("Couldn't change that role.");
         } finally {
             setBusyId(null);
+            setBusyAction(null);
         }
     };
 
     const removeMember = async (member: Member) => {
         if (!window.confirm(`Delete ${member.name}'s account permanently? This cannot be undone.`)) return;
         setBusyId(member.id);
+        setBusyAction("delete");
         setError("");
         setBanner("");
         try {
@@ -115,6 +119,7 @@ export default function AdminMembersPage() {
             setError("Couldn't delete that account.");
         } finally {
             setBusyId(null);
+            setBusyAction(null);
         }
     };
 
@@ -230,7 +235,7 @@ export default function AdminMembersPage() {
                                         title={isSelf ? "You can't delete your own account here" : `Delete ${m.name}'s account`}
                                         onClick={() => removeMember(m)}
                                     >
-                                        <LuTrash2/> Delete
+                                        {busyId === m.id && busyAction === "delete" ? "Deleting…" : <><LuTrash2/> Delete</>}
                                     </Button>
                                 </div>
                             </div>
