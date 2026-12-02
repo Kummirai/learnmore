@@ -114,28 +114,85 @@ function clubSlide(club: RelateClub): Slide {
   };
 }
 
-function charitySlide(): Slide {
+function helpSlide(): Slide {
   return {
-    key: "charity",
+    key: "help",
     chips: [],
-    title: "Care",
-    tagline: "share it — we can help",
+    eyebrow: "Helping Every Life Prosper",
+    title: "H.E.L.P",
+    tagline: "step in, lift up, see them prosper",
     description:
-      "Charity comes first. We stand with orphans, widows and child-headed families — food relief, school fees, uniforms, childcare and counselling — so help today builds independence, not dependence.",
-    watermark: "Care",
+      "Helping: we step in where people are struggling. Every: everyone matters, no one too far away. Life: we serve the whole person behind every need. Prosper: we help people grow and reach their goals, not just get through today.",
+    watermark: "HELP",
     bg: {
-      backgroundImage: `url(https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=80)`,
+      backgroundImage: `url(https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600&q=80)`,
       backgroundSize: "cover",
       backgroundPosition: "center",
     },
     actions: (
       <>
-        <Link href={"/requests"} className={btnPrimary}>
+        <Link href={"/help"} className={btnPrimary}>
+          Explore H.E.L.P
+        </Link>
+        <Link href={"/requests"} className={btnGhost}>
           Give or get help
         </Link>
-        <a href={LATEST_APK_URL} download className={btnGhost}>
-          <FaAndroid /> Send it in the app
-        </a>
+      </>
+    ),
+  };
+}
+
+function educationSlide(): Slide {
+  return {
+    key: "education",
+    chips: [],
+    eyebrow: "Empowerment",
+    title: "Education",
+    tagline: "learn today, lead tomorrow",
+    description:
+      "Practical tools, peer learning, exam readiness and Launchpad guidance across all clubs — so learners build confidence, skills and a path to self-reliance.",
+    watermark: "Learn",
+    bg: {
+      backgroundImage: `url(https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600&q=80)`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    },
+    actions: (
+      <>
+        <Link href={"/education"} className={btnPrimary}>
+          Explore Education
+        </Link>
+        <JoinCta href={"/join"} className={btnGhost}>
+          Join a club
+        </JoinCta>
+      </>
+    ),
+  };
+}
+
+function careConnectDaySlide(): Slide {
+  return {
+    key: "care-connect-day",
+    chips: [],
+    eyebrow: "Empowerment",
+    title: "Care & Connect",
+    tagline: "one weekend, real care",
+    description:
+      "Care & Connect Day closes our club year. Each club researches a local need, pools the season's harvest and delivers direct help — with dignity and without duplicating support that already exists.",
+    watermark: "Care",
+    bg: {
+      backgroundImage: `url(https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1600&q=80)`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    },
+    actions: (
+      <>
+        <Link href={"/care-connect-day"} className={btnPrimary}>
+          See Care & Connect Day
+        </Link>
+        <Link href={"/join"} className={btnGhost}>
+          Join a club
+        </Link>
       </>
     ),
   };
@@ -148,7 +205,9 @@ export default function Hero() {
   const iosInstallable = useIosPwaInstallable();
   const slides: Slide[] = [
     brandSlide(iosInstallable),
-    charitySlide(),
+    helpSlide(),
+    educationSlide(),
+    careConnectDaySlide(),
     ...clubs.map(clubSlide),
   ];
 
@@ -388,7 +447,9 @@ export default function Hero() {
                 "ml-2 hidden sm:inline text-[11px] uppercase tracking-widest text-white/50"
               }
             >
-              {slide.key === "charity" && "Charity & care"}
+              {slide.key === "help" && "H.E.L.P"}
+              {slide.key === "education" && "Education"}
+              {slide.key === "care-connect-day" && "Care & Connect Day"}
               {clubs.some((c) => c.slug === slide.key) && "Clubs"}
             </span>
           </div>

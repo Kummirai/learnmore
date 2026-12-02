@@ -60,7 +60,7 @@ const staticGroups: TeamGroup[] = [
         email: "mailto:finance@relateword.org",
       },
       {
-        name: "Finance Officer",
+        name: "Cynthia Ncube",
         role: "Finance Officer",
         description:
           "Supports finance operations, reconciliations and reporting.",
@@ -131,8 +131,8 @@ const staticGroups: TeamGroup[] = [
           "Organises retreats and mentoring for couples married 6+ years.",
       },
       {
-        name: "Education Director",
-        role: "Schools & learning programmes",
+        name: "Thembeka Khuzwayo",
+        role: "Education Director",
         description:
           "Oversees schools, learning programmes and educational support.",
       },

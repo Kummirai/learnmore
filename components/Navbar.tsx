@@ -50,6 +50,7 @@ const navGroups: NavGroup[] = [
     items: [
       { link: "Education", path: "/education" },
       { link: "Care & Connect Day", path: "/care-connect-day" },
+      { link: "H.E.L.P", path: "/help" },
     ],
   },
   {
