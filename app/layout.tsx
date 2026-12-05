@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Relate World",
   },
   description:
-    "Relate World brings community, skills and spiritual growth together. Join free clubs for every age — Sprout, Surge, Pulse, Prime, Anchor, Spark and Synergy — with weekly meetups, mentoring, season guides and practical support for families. 100% free to join.",
+    "Relate World helps every life prosper (HELP)—measuring every program, interaction & resource against one outcome: sustainability, self-reliance, and independence.",
   applicationName: "Relate World",
   authors: [{ name: "Relate World", url: SITE_URL }],
   keywords: [
