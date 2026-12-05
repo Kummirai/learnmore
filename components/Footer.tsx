@@ -63,6 +63,7 @@ export default function Footer() {
                 { label: "Privacy Policy", path: "/privacy" },
                 { label: "Terms of Service", path: "/terms" },
                 { label: "Cookie Policy", path: "/cookies" },
+                { label: "Sitemap", path: "/sitemap" },
               ].map((link, i) => (
                 <li key={i}>
                   <Link

@@ -8,31 +8,40 @@ const SITE_URL = "https://relateworld.org";
 
 const MAIN_PAGES: { path: string; changeFrequency: "yearly" | "monthly" | "weekly" | "daily" | "always" | "hourly" | "never"; priority: number }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
-  { path: "/about", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/education", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/care-connect-day", changeFrequency: "monthly", priority: 0.7 },
+  // Our mission comes first: helping every life prosper. Clubs and events
+  // support it, so they follow lower in the list.
+  { path: "/help", changeFrequency: "monthly", priority: 0.95 },
+  { path: "/education", changeFrequency: "monthly", priority: 0.95 },
+  { path: "/care-connect-day", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/requests", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/join", changeFrequency: "monthly", priority: 0.8 },
   { path: "/team", changeFrequency: "monthly", priority: 0.7 },
   { path: "/offices", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/contact", changeFrequency: "yearly", priority: 0.6 },
-  { path: "/faq", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/cookies", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/enroll", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/enroll", changeFrequency: "monthly", priority: 0.7 },
   { path: "/fees", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/membership", changeFrequency: "monthly", priority: 0.5 },
   { path: "/prayer", changeFrequency: "daily", priority: 0.7 },
   { path: "/prayer-requests", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/requests", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/sports", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/store", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/contact", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.6 },
   { path: "/calendar", changeFrequency: "weekly", priority: 0.6 },
   { path: "/events", changeFrequency: "weekly", priority: 0.6 },
   { path: "/events/clubs", changeFrequency: "weekly", priority: 0.5 },
-  { path: "/sports", changeFrequency: "weekly", priority: 0.7 },
-  { path: "/join", changeFrequency: "monthly", priority: 0.6 },
   { path: "/news", changeFrequency: "weekly", priority: 0.6 },
   { path: "/announcements", changeFrequency: "daily", priority: 0.6 },
-  { path: "/gallery", changeFrequency: "monthly", priority: 0.5 },
   { path: "/resources", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/store", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/gallery", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/lost-found", changeFrequency: "monthly", priority: 0.4 },
+  { path: "/manual", changeFrequency: "yearly", priority: 0.4 },
+  { path: "/signin", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/cookies", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/sitemap", changeFrequency: "monthly", priority: 0.3 },
 ];
 
 /**
@@ -62,7 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE_URL}/${club.slug}`,
     lastModified,
     changeFrequency: "monthly" as const,
-    priority: 0.9,
+    priority: 0.8,
   }));
 
   const clubPrograms = allClubs.flatMap((club) =>
