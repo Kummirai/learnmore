@@ -15,7 +15,7 @@ export default function CareConnectDayPage() {
   return (
     <>
       <PageHero
-        bgImage="/images/care-connect/produce-volunteers.jpg"
+        bgImage="/images/care-connect/hampers.jpg"
         title="Care and Connect"
         tagline="First weekend of December"
         description="Turn a year of saving and teamwork into real care this December."

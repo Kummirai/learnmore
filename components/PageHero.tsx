@@ -56,7 +56,7 @@ export default function PageHero({
           ? {
               backgroundImage: `url(${bgImage})`,
               backgroundSize: "cover",
-              backgroundPosition: "center 10%",
+              backgroundPosition: "center 40%",
             }
           : {
               background:
