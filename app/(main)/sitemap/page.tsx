@@ -7,12 +7,13 @@ const SITE_URL = "https://relateworld.org";
 export const metadata: Metadata = {
   title: "Site Map",
   description:
-    "Relate World is a charity that helps people become self-reliant and sustainable through H.E.L.P, education, Care & Connect Day and free clubs for every age.",
+    "Relate World helps every life prosper (HELP)—measuring every program, interaction & resource against one outcome: sustainability, self-reliance, and independence.",
   alternates: { canonical: "/sitemap" },
 };
 
 type SitemapLink = { label: string; href: string };
 type SitemapGroup = { title: string; links: SitemapLink[] };
+type SitemapSection = { title?: string; groups: SitemapGroup[] };
 
 export default async function SitemapPage() {
   const { clubs } = await getClubsCatalog();
@@ -21,194 +22,270 @@ export default async function SitemapPage() {
     href: `/${club.slug}`,
   }));
 
-  const whatWeDo = [
+  const sections: SitemapSection[] = [
     {
-      label: "H.E.L.P",
-      text: "We step in where people are struggling, serve the whole person, and help them grow beyond today — Helping Every Life Prosper.",
-      href: "/help",
-      cta: "Explore H.E.L.P",
-    },
-    {
-      label: "Education",
-      text: "School kits, peer learning, exam prep and Launchpad guidance that give learners the tools to stand on their own.",
-      href: "/education",
-      cta: "Explore education",
-    },
-    {
-      label: "Care & Connect Day",
-      text: "Every first weekend of December, clubs turn a year of saving and teamwork into direct, real-need community care.",
-      href: "/care-connect-day",
-      cta: "See Care & Connect",
-    },
-    {
-      label: "Clubs",
-      text: "Free clubs for every age are the community where this help, learning and care actually happen, week by week.",
-      href: "/join",
-      cta: "Join a club",
-    },
-  ];
-
-  const groups: SitemapGroup[] = [
-    {
-      title: "Our Mission",
-      links: [
-        { label: "H.E.L.P — Helping Every Life Prosper", href: "/help" },
-        { label: "Care & Connect Day", href: "/care-connect-day" },
-        { label: "Education", href: "/education" },
-        { label: "About Relate", href: "/about" },
-        { label: "Our Team", href: "/team" },
+      groups: [
+        {
+          title: "Our work",
+          links: [
+            { label: "H.E.L.P", href: "/help" },
+            { label: "Education", href: "/education" },
+            { label: "Care & Connect Day", href: "/care-connect-day" },
+            { label: "Clubs", href: "/join" },
+          ],
+        },
+        {
+          title: "Get help",
+          links: [
+            { label: "Give or get help", href: "/requests" },
+            { label: "Prayer requests", href: "/prayer-requests" },
+            { label: "Our services", href: "/services" },
+            { label: "Contact", href: "/contact" },
+          ],
+        },
+        {
+          title: "Give help",
+          links: [
+            { label: "Support a club", href: "/contact" },
+            { label: "Volunteer offices", href: "/offices" },
+            { label: "Store", href: "/store" },
+            { label: "Membership", href: "/membership" },
+          ],
+        },
+        {
+          title: "About Relate",
+          links: [
+            { label: "About Relate", href: "/about" },
+            { label: "Our Team", href: "/team" },
+            { label: "The Relate manual", href: "/manual" },
+            { label: "FAQ", href: "/faq" },
+          ],
+        },
       ],
     },
     {
-      title: "How We Help",
-      links: [
-        { label: "Give or get help", href: "/requests" },
-        { label: "The H.E.L.P pillars", href: "/help#pillars" },
-        { label: "Care standards", href: "/care-connect-day#standard" },
-        { label: "Prayer requests", href: "/prayer-requests" },
-        { label: "Our services", href: "/services" },
-        { label: "Volunteer offices", href: "/offices" },
-        { label: "Support a club", href: "/contact" },
+      title: "H.E.L.P",
+      groups: [
+        {
+          title: "Explore",
+          links: [
+            { label: "H.E.L.P — Helping Every Life Prosper", href: "/help" },
+            { label: "The H.E.L.P pillars", href: "/help#pillars" },
+            { label: "Care standards", href: "/care-connect-day#standard" },
+          ],
+        },
+        {
+          title: "Get help",
+          links: [
+            { label: "Give or get help", href: "/requests" },
+            { label: "Prayer requests", href: "/prayer-requests" },
+            { label: "Our services", href: "/services" },
+          ],
+        },
+        {
+          title: "Give help",
+          links: [
+            { label: "Support a club", href: "/contact" },
+            { label: "Volunteer offices", href: "/offices" },
+            { label: "Store", href: "/store" },
+          ],
+        },
       ],
     },
     {
       title: "Education",
-      links: [
-        { label: "Education overview", href: "/education" },
-        { label: "School Kit, peer learning & exam prep", href: "/education#pillars" },
-        { label: "Education seasons", href: "/education#season" },
-        { label: "Resources", href: "/resources" },
-        { label: "Enroll", href: "/enroll" },
-        { label: "Fees", href: "/fees" },
-        { label: "Membership", href: "/membership" },
+      groups: [
+        {
+          title: "Explore",
+          links: [
+            { label: "Education overview", href: "/education" },
+            {
+              label: "School Kit, peer learning & exam prep",
+              href: "/education#pillars",
+            },
+            { label: "Education seasons", href: "/education#season" },
+          ],
+        },
+        {
+          title: "Take part",
+          links: [
+            { label: "Resources", href: "/resources" },
+            { label: "Enroll", href: "/enroll" },
+            { label: "Fees", href: "/fees" },
+            { label: "Membership", href: "/membership" },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Care & Connect Day",
+      groups: [
+        {
+          title: "About",
+          links: [
+            { label: "Care & Connect Day", href: "/care-connect-day" },
+            { label: "The care standard", href: "/care-connect-day#standard" },
+            { label: "The season", href: "/care-connect-day#season" },
+          ],
+        },
+        {
+          title: "Get involved",
+          links: [
+            { label: "Support a club", href: "/contact" },
+            { label: "Gallery", href: "/gallery" },
+            { label: "Contact", href: "/contact" },
+          ],
+        },
       ],
     },
     {
       title: "Clubs",
-      links: [
-        { label: "Join a club", href: "/join" },
-        ...clubLinks,
-        { label: "Season guides", href: "/magazines/anchor" },
-        { label: "Club events", href: "/events/clubs" },
-        { label: "Sports", href: "/sports" },
+      groups: [
+        {
+          title: "Join",
+          links: [
+            { label: "Join a club", href: "/join" },
+            { label: "Sports", href: "/sports" },
+            { label: "Enroll", href: "/enroll" },
+          ],
+        },
+        { title: "Our clubs", links: clubLinks },
+        {
+          title: "Season & events",
+          links: [
+            { label: "Season guides", href: "/magazines/anchor" },
+            { label: "Club events", href: "/events/clubs" },
+            { label: "Calendar", href: "/calendar" },
+          ],
+        },
       ],
     },
     {
       title: "Community & Faith",
-      links: [
-        { label: "Events", href: "/events" },
-        { label: "Calendar", href: "/calendar" },
-        { label: "News", href: "/news" },
-        { label: "Announcements", href: "/announcements" },
-        { label: "Gallery", href: "/gallery" },
-        { label: "Lost & found", href: "/lost-found" },
-        { label: "Prayer times", href: "/prayer" },
-        { label: "The Relate manual", href: "/manual" },
+      groups: [
+        {
+          title: "Gather",
+          links: [
+            { label: "Events", href: "/events" },
+            { label: "Calendar", href: "/calendar" },
+            { label: "News", href: "/news" },
+            { label: "Announcements", href: "/announcements" },
+          ],
+        },
+        {
+          title: "Faith",
+          links: [
+            { label: "Prayer times", href: "/prayer" },
+            { label: "Prayer requests", href: "/prayer-requests" },
+            { label: "The Relate manual", href: "/manual" },
+          ],
+        },
+        {
+          title: "Connect",
+          links: [
+            { label: "Gallery", href: "/gallery" },
+            { label: "Lost & found", href: "/lost-found" },
+            { label: "FAQ", href: "/faq" },
+            { label: "Contact", href: "/contact" },
+          ],
+        },
       ],
     },
     {
       title: "Store & Support",
-      links: [
-        { label: "Store", href: "/store" },
-        { label: "FAQ", href: "/faq" },
-        { label: "Contact", href: "/contact" },
-        { label: "Sign in", href: "/signin" },
-        { label: "Privacy policy", href: "/privacy" },
-        { label: "Terms of service", href: "/terms" },
-        { label: "Cookie policy", href: "/cookies" },
+      groups: [
+        {
+          title: "Store",
+          links: [
+            { label: "Store", href: "/store" },
+            { label: "Membership", href: "/membership" },
+          ],
+        },
+        {
+          title: "Account",
+          links: [{ label: "Sign in", href: "/signin" }],
+        },
+        {
+          title: "Policies",
+          links: [
+            { label: "Privacy policy", href: "/privacy" },
+            { label: "Terms of service", href: "/terms" },
+            { label: "Cookie policy", href: "/cookies" },
+          ],
+        },
       ],
     },
   ];
 
-  const navigationItems = groups.flatMap((group) =>
-    group.links
-      .filter((link) => !link.href.includes("#"))
-      .map((link) => link),
-  );
   const seen = new Set<string>();
-  const itemListElement = navigationItems
-    .filter((item) => {
-      if (seen.has(item.href)) return false;
-      seen.add(item.href);
+  const itemListElement = sections
+    .flatMap((section) => section.groups)
+    .flatMap((group) => group.links)
+    .filter((link) => !link.href.includes("#"))
+    .filter((link) => {
+      if (seen.has(link.href)) return false;
+      seen.add(link.href);
       return true;
     })
-    .map((item, index) => ({
+    .map((link, index) => ({
       "@type": "SiteNavigationElement",
       position: index + 1,
-      name: item.label,
-      url: `${SITE_URL}${item.href}`,
+      name: link.label,
+      url: `${SITE_URL}${link.href}`,
     }));
 
   return (
     <section className="flex-1 px-5 py-16 sm:px-6 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 max-w-3xl">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
-            Relate World
-          </p>
-          <h1 className="font-display text-4xl font-bold tracking-tight text-navy md:text-5xl">
-            Site Map
+        <div className="mb-14 max-w-3xl">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-navy md:text-4xl">
+            Relate World Site Map
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-gray-600 md:text-base">
-            Relate World is a charity that helps people become self-reliant and
-            sustainable. We are engaged partners, not a distant charity: we ask
-            how we can help you reach your goal, then build the skills,
-            opportunities and networks that make help today unnecessary
-            tomorrow.
+            Relate World helps every life prosper through H.E.L.P — Helping
+            Every Life Prosper. Every club, programme and act of care is
+            measured against one outcome: self-reliance and independence, so
+            help today does not become a need for help tomorrow.
           </p>
         </div>
 
-        <div className="mb-14">
-          <h2 className="mb-6 text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
-            What we do
-          </h2>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {whatWeDo.map((item) => (
-              <div key={item.label} className="border-t border-gray-200 pt-4">
-                <h3 className="font-display text-lg font-bold text-navy">
-                  {item.label}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  {item.text}
-                </p>
-                <Link
-                  href={item.href}
-                  className="mt-3 inline-flex min-h-9 items-center text-sm font-medium text-cyan transition-colors hover:text-navy"
-                >
-                  {item.cta}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mb-8">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
-            Browse the site
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
-              <h2 className="mb-4 border-b border-gray-200 pb-3 text-sm font-semibold uppercase tracking-[0.14em] text-gray-500">
-                {group.title}
+        {sections.map((section, index) => (
+          <section
+            key={section.title ?? "overview"}
+            className={
+              index === 0
+                ? "mb-16"
+                : "mb-14 border-t border-gray-200 pt-10 md:pt-12"
+            }
+          >
+            {section.title && (
+              <h2 className="mb-7 font-display text-2xl font-bold tracking-tight text-navy md:text-3xl">
+                {section.title}
               </h2>
-              <ul className="space-y-2.5">
-                {group.links.map((link) => (
-                  <li key={`${group.title}-${link.href}-${link.label}`}>
-                    <Link
-                      href={link.href}
-                      className="inline-flex min-h-9 items-center text-sm text-navy transition-colors hover:text-cyan"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
+            )}
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+              {section.groups.map((group) => (
+                <nav key={group.title} aria-label={group.title}>
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">
+                    {group.title}
+                  </h3>
+                  <ul className="space-y-2">
+                    {group.links.map((link) => (
+                      <li key={`${group.title}-${link.href}-${link.label}`}>
+                        <Link
+                          href={link.href}
+                          className="inline-flex min-h-8 items-center text-sm text-navy transition-colors hover:text-cyan"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
 
       <script
