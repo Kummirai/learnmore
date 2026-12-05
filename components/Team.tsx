@@ -120,7 +120,7 @@ const staticGroups: TeamGroup[] = [
           "Coordinates support groups and resources for single parents.",
       },
       {
-        name: "Spark Director",
+        name: "Mr & Mrs Mpofu",
         role: "Newly married 0–5 yrs · gatherings",
         description: "Hosts gatherings and guidance for newly married couples.",
       },
@@ -139,17 +139,17 @@ const staticGroups: TeamGroup[] = [
     ],
   },
   {
-    title: "Career & Economic Pathways",
+    title: "Career & Skills",
     subtitle: "Building pathways from need to independence",
     members: [
       {
-        name: "Career and Pathways Officer",
+        name: "Career and Skills Officer",
         role: "Department Head / Executive Board Member",
         description:
           "Leads the department's strategy, partnerships and board work.",
       },
       {
-        name: "Deputy Pathways Officer",
+        name: "Deputy Skills Officer",
         role: "Vice-Head",
         description: "Supports the head and coordinates day-to-day operations.",
       },
@@ -224,7 +224,7 @@ function MemberCard({
       )}
 
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-center rounded-[10px] bg-white p-3 text-center sm:p-6">
-        <div className="mb-2 size-16 overflow-hidden rounded-full shadow-md ring-4 ring-white transition-transform duration-300 group-hover:scale-105 sm:mb-4 sm:size-28">
+        <div className="mb-2 size-16 overflow-hidden rounded-full shadow-xl ring-4 ring-white transition-transform duration-300 group-hover:scale-105 sm:mb-4 sm:size-28">
           {member.src ? (
             <Image
               src={member.src}
