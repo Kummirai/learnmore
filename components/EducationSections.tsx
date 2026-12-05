@@ -92,7 +92,7 @@ const pillars: Pillar[] = [
       "A November exam-prep stationery check makes sure learners have working writing tools.",
     ],
     icon: LuBookOpen,
-    image: "/images/education/school-kit.jpg",
+    image: "/images/education/school-kit.webp",
     imageAlt: "Learners writing in exercise books with pencils during a class",
     tint: "linear-gradient(150deg, #e7fbff 0%, #ffffff 70%)",
     ink: "#0a7e99",
@@ -142,7 +142,7 @@ const pillars: Pillar[] = [
     body: "Give older youth in Search Club year-round support as they move into higher study, skills training and life transitions.",
     points: [
       "Career guidance, advising and life coaching to align strengths and skills with future goals.",
-      "Help applying to universities and skills pathways, including BYU, ALX Africa and GetSkills.",
+      "Help applying to universities and skills pathways, including document checks, eligibility checks and interview preparation.",
       "Application clinics, document and eligibility checks, and interview preparation.",
     ],
     icon: LuBadgeCheck,
@@ -230,7 +230,10 @@ const seasons: Season[] = [
 export default function EducationSections() {
   return (
     <>
-      <section id="mission" className="reveal bg-stage px-5 py-16 sm:px-6 md:py-24">
+      <section
+        id="mission"
+        className="reveal bg-stage px-5 py-16 sm:px-6 md:py-24"
+      >
         <div className="mx-auto max-w-6xl">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
@@ -246,9 +249,9 @@ export default function EducationSections() {
                 networks and independence.
               </p>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_18px_42px_rgba(11,25,44,0.14)]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-[0_18px_42px_rgba(11,25,44,0.14)]">
               <Image
-                src="/images/heroes/sprout_kids.webp"
+                src="/images/education/tutor.webp"
                 alt="Young learners taking part in a Relate World classroom activity"
                 fill
                 sizes="(max-width: 1024px) 100vw, 540px"

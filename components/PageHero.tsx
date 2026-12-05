@@ -1,4 +1,4 @@
-import type {CSSProperties} from "react";
+import type { CSSProperties } from "react";
 import Navbar from "@/components/Navbar";
 
 type Chip = { dot?: boolean; label: string };
@@ -50,21 +50,19 @@ export default function PageHero({
   return (
     <section
       className={"relative min-h-screen w-full overflow-hidden"}
-      style={
-        {
-          ...style,
-          ...(bgImage
-            ? {
-                backgroundImage: `url(${bgImage})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center 30%",
-              }
-            : {
-                background:
-                  "linear-gradient(115deg, var(--club-accent) 0%, var(--club-accent-dark) 38%, #0B192C 80%, #07101D 100%)",
-              }),
-        }
-      }
+      style={{
+        ...style,
+        ...(bgImage
+          ? {
+              backgroundImage: `url(${bgImage})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center 10%",
+            }
+          : {
+              background:
+                "linear-gradient(115deg, var(--club-accent) 0%, var(--club-accent-dark) 38%, #0B192C 80%, #07101D 100%)",
+            }),
+      }}
     >
       {navbar && <Navbar overlay />}
 
@@ -116,11 +114,11 @@ export default function PageHero({
         </>
       )}
       {watermark && (
-      <div
-        className={
-          "absolute bottom-4 right-4 hidden pb-0.5 select-none md:block"
-        }
-      >
+        <div
+          className={
+            "absolute bottom-4 right-4 hidden pb-0.5 select-none md:block"
+          }
+        >
           <span
             className={
               "block font-black leading-none tracking-tighter text-[color:var(--club-accent)]"
@@ -207,7 +205,10 @@ export default function PageHero({
               className={
                 "mt-9 pt-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-sm md:justify-start md:gap-x-10"
               }
-              style={{ textShadow: "0 1px 2px rgba(21,31,58,0.9), 0 2px 12px rgba(21,31,58,0.8)" }}
+              style={{
+                textShadow:
+                  "0 1px 2px rgba(21,31,58,0.9), 0 2px 12px rgba(21,31,58,0.8)",
+              }}
             >
               {meta?.map((m) => (
                 <div key={m.label}>

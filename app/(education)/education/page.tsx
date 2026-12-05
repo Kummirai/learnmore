@@ -15,7 +15,7 @@ export default function EducationPage() {
   return (
     <>
       <PageHero
-        bgImage="/images/heroes/sprout.webp"
+        bgImage="/images/hero.webp"
         title="Education"
         mobileTitle="Education"
         tagline="Learn today. Lead tomorrow."
