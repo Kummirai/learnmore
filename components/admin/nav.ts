@@ -23,6 +23,7 @@ import {
     LuWallet,
     LuGavel,
     LuBoxes,
+    LuTarget,
 } from "react-icons/lu";
 
 export type AdminNavItem = {
@@ -183,6 +184,13 @@ export const ADMIN_NAV: AdminNavGroup[] = [
                 short: "Calendar",
                 icon: LuCalendarDays,
                 description: "Build each club's year calendar — the dates shown on club pages.",
+            },
+            {
+                href: "/admin/spark",
+                label: "Spark Club",
+                short: "Spark",
+                icon: LuTarget,
+                description: "Edit Spark lessons, guiding words, goal menu and season calendar. Completion counts only.",
             },
             {
                 href: "/admin/events",
