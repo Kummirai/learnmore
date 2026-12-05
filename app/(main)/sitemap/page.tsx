@@ -242,10 +242,9 @@ export default async function SitemapPage() {
             Relate World Site Map
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-gray-600 md:text-base">
-            Relate World helps every life prosper through H.E.L.P — Helping
-            Every Life Prosper. Every club, programme and act of care is
-            measured against one outcome: self-reliance and independence, so
-            help today does not become a need for help tomorrow.
+            Relate World helps every life prosper (HELP)—measuring every
+            program, interaction &amp; resource against one outcome:
+            sustainability, self-reliance, and independence.
           </p>
         </div>
 
