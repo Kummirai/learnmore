@@ -33,12 +33,8 @@ const PENDING_ADMIN_AREAS = [
 export default function AdminDashboardPage() {
     const [counts, setCounts] = useState<Record<string, Count>>({});
     const [totals, setTotals] = useState<{
-        publications: Count;
-        drafts: Count;
         members: Count;
     }>({
-        publications: null,
-        drafts: null,
         members: null,
     });
 
@@ -58,36 +54,17 @@ export default function AdminDashboardPage() {
             }
         };
 
-        /** Drafts need the status, so this one keeps the rows instead of the count. */
-        const listPubs = async (): Promise<{status?: string}[] | null> => {
-            try {
-                const res = await fetch("/api/admin/publications", {signal, cache: "no-store"});
-                if (!res.ok) return null;
-                const json = await res.json().catch(() => null);
-                if (Array.isArray(json)) return json;
-                if (Array.isArray(json?.data)) return json.data;
-                return null;
-            } catch {
-                return null;
-            }
-        };
-
-        const [volunteers, help, social, services, offices, members, pubs] = await Promise.all([
+        const [volunteers, help, social, services, offices, members] = await Promise.all([
             safe("/api/admin/volunteers?status=new&countOnly=1"),
             safe("/api/help-requests?status=open&countOnly=1"),
             safe("/api/community/social-join?status=pending&countOnly=1"),
             safe("/api/admin/club-join?status=active&countOnly=1"),
             safe("/api/community/services?status=submitted"),
             safe("/api/community/offices/applications?status=pending"),
-            listPubs(),
         ]);
 
         setCounts({volunteers, help, social, services, offices});
-        setTotals({
-            publications: pubs ? pubs.length : null,
-            drafts: pubs ? pubs.filter((p) => p.status === "draft").length : null,
-            members,
-        });
+        setTotals({members});
     }, []);
 
     useEffect(() => {
@@ -121,8 +98,6 @@ export default function AdminDashboardPage() {
             accent: pendingTotal > 0,
         },
         {label: "Members", value: totals.members, hint: "Registered accounts", accent: false},
-        {label: "Publications", value: totals.publications, hint: "All magazines", accent: false},
-        {label: "Drafts", value: totals.drafts, hint: "Unpublished", accent: false},
     ];
 
     return (

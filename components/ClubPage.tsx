@@ -1,16 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import JoinCta from "@/components/join/JoinCta";
-import type { CSSProperties } from "react";
 import { LuSmartphone } from "react-icons/lu";
 
 import PageHero from "@/components/PageHero";
 import { WHITE_TAGLINE_SLUGS, programSlug, programsByPillar } from "@/constants/relate";
 import { getAllClubs, getClub, getClubClasses } from "@/lib/clubs";
-import { getPublications } from "@/lib/publications";
 import { getClubEvents } from "@/lib/events";
 import { getProgramCalendar } from "@/lib/program-calendar";
-import PublicationLibrary from "@/components/publications/PublicationLibrary";
 import ProgramCalendar from "@/components/ProgramCalendar";
 import { getSkills } from "@/lib/skills";
 import { sproutTargetForClub } from "@/lib/savings";
@@ -44,7 +41,6 @@ export default async function ClubPage({ slug }: { slug: string }) {
 
   const isSprout = club.slug === "sprout" || club.slug.startsWith("sprout-");
   const savingsTarget = isSprout ? sproutTargetForClub(club.slug) : null;
-  const publications = await getPublications(club.slug);
   const events = await getClubEvents(club.slug);
   const calendar = await getProgramCalendar(club.slug).catch(() => null);
   const calendarEntries = calendar && calendar.entries.length > 0 ? calendar.entries : [];
@@ -52,7 +48,6 @@ export default async function ClubPage({ slug }: { slug: string }) {
   const hasProgramsSection =
     (!isSprout || showCalendar) &&
     (showCalendar || club.programs.length > 0);
-  const magazines = publications.filter((p) => p.kind === "magazine");
   const classes = await getClubClasses(club.slug).catch(() => []);
   const skills = await getSkills(club.slug).catch(() => null);
   const skillsError =
@@ -79,11 +74,6 @@ export default async function ClubPage({ slug }: { slug: string }) {
           events: false,
         }
       : null;
-  const clubVars = {
-    "--club-accent": club.color,
-    "--club-accent-dark": club.colorDark,
-  } as CSSProperties;
-
   const skillsSections = (
     <>
       {skillsError && (
@@ -571,25 +561,6 @@ export default async function ClubPage({ slug }: { slug: string }) {
                 {parent.name} ←
               </Link>
             )}
-            {!parent &&
-              magazines.map((m) => (
-                <Link
-                  key={m.id}
-                  href={`/library/${m.id}`}
-                  className={
-                    "inline-flex items-center gap-2 font-medium text-white hover:text-cyan-light transition-colors"
-                  }
-                >
-                  <span
-                    className={
-                      "text-[11px] uppercase tracking-widest text-white/50"
-                    }
-                  >
-                    Reading guide
-                  </span>
-                  {m.series ?? m.title} →
-                </Link>
-              ))}
           </>
         }
       />
@@ -906,37 +877,6 @@ export default async function ClubPage({ slug }: { slug: string }) {
               All Relate events →
             </Link>
           </div>
-
-          {publications.length > 0 && (
-            <div
-              id={"library"}
-              style={clubVars}
-              className={"mt-12 mb-12 scroll-mt-8"}
-            >
-              <span
-                className={
-                  "text-xs uppercase tracking-widest text-(--club-accent) font-medium"
-                }
-              >
-                Library
-              </span>
-              <h2
-                className={
-                  "text-2xl md:text-3xl font-semibold text-gray-800 mt-1 mb-2"
-                }
-              >
-                Reading for {club.name}
-              </h2>
-              <p className={"text-gray-500 text-sm max-w-xl mb-6"}>
-                This season’s study guide and bulletin — open to read, no
-                account needed.
-              </p>
-              <PublicationLibrary
-                publications={publications}
-                clubName={club.name}
-              />
-            </div>
-          )}
 
           {allClubs.length > 1 && (
             <div className={"mt-12 bg-alice-blue rounded-xl p-8 text-center"}>

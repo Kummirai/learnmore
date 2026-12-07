@@ -55,14 +55,20 @@ const nextConfig: NextConfig = {
         ];
     },
     async redirects() {
-        // The old volunteer sign-up page is retired; volunteer service now
-        // runs through the offices programme.
         return [
             {
+                // The old volunteer sign-up page is retired; volunteer service now
+                // runs through the offices programme.
                 source: "/volunteer",
                 destination: "/offices",
                 permanent: true,
             },
+            // The season-guide library is retired — guides and magazines no
+            // longer publish, so old links land on the club pages instead.
+            { source: "/footsteps", destination: "/surge", permanent: true },
+            { source: "/rooted", destination: "/sprout", permanent: true },
+            { source: "/magazines/:club", destination: "/:club", permanent: true },
+            { source: "/library/:id", destination: "/", permanent: true },
         ];
     },
     async rewrites() {

@@ -68,20 +68,15 @@ function qualifyingPrayerDays(data: unknown): string[] {
 function ProfileBody() {
     const { user } = useAuth();
     const [prayerDays, setPrayerDays] = useState<string[]>([]);
-    const [readingDays, setReadingDays] = useState<string[]>([]);
     const [loaded, setLoaded] = useState(false);
 
     useEffect(() => {
         let cancelled = false;
         (async () => {
             try {
-                const [s, r] = await Promise.all([
-                    fetch("/api/streaks").then((res) => res.json()),
-                    fetch("/api/reading-streak").then((res) => res.json()),
-                ]);
+                const s = await fetch("/api/streaks").then((res) => res.json());
                 if (!cancelled) {
                     setPrayerDays(qualifyingPrayerDays(s?.data));
-                    setReadingDays(Array.isArray(r?.data) ? r.data : []);
                 }
             } catch {
                 // Leave stats empty if the API is unreachable.
@@ -97,7 +92,6 @@ function ProfileBody() {
     if (!user) return null;
 
     const prayerStreak = currentStreak(prayerDays);
-    const readingStreak = currentStreak(readingDays);
 
     return (
         <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8">
@@ -136,19 +130,10 @@ function ProfileBody() {
                     </dd>
                     <dd className="text-xs text-gray-500 mt-0.5">{prayerDays.length} prayer day{prayerDays.length === 1 ? "" : "s"} logged</dd>
                 </div>
-                <div className="rounded-xl border border-cyan-100 bg-cyan-50 px-4 py-3">
-                    <dt className="text-[11px] uppercase tracking-widest text-cyan flex items-center gap-1">
-                        <LuFlame /> Reading streak
-                    </dt>
-                    <dd className="text-2xl font-bold text-gray-800">
-                        {loaded ? `${readingStreak} ${readingStreak === 1 ? "day" : "days"}` : "…"}
-                    </dd>
-                    <dd className="text-xs text-gray-500 mt-0.5">{readingDays.length} reading day{readingDays.length === 1 ? "" : "s"} logged</dd>
-                </div>
             </div>
 
             <p className="text-xs text-gray-400 mt-6">
-                Streaks are synced from your mobile app. Club memberships and saved reading guides will appear here soon.
+                Streaks are synced from your mobile app. Club memberships will appear here soon.
             </p>
         </div>
     );

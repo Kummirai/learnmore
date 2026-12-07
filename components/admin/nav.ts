@@ -6,7 +6,6 @@ import {
     LuUsers,
     LuMessageSquare,
     LuUserPlus,
-    LuNewspaper,
     LuFolderOpen,
     LuShoppingBag,
     LuClipboardList,
@@ -172,13 +171,6 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         heading: "Content",
         items: [
             {
-                href: "/admin/magazines",
-                label: "Season Guides",
-                short: "Guides",
-                icon: LuNewspaper,
-                description: "Create, edit and publish season guides and bulletins.",
-            },
-            {
                 href: "/admin/program-calendar",
                 label: "Program Calendar",
                 short: "Calendar",
@@ -254,7 +246,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
 export const ADMIN_NAV_ITEMS: AdminNavItem[] = ADMIN_NAV.flatMap((g) => g.items);
 
 export function findAdminNavItem(pathname: string): AdminNavItem | undefined {
-    // Longest match wins so /admin/magazines/abc resolves to Season Guides.
+    // Longest match wins so nested paths resolve to their parent section.
     return ADMIN_NAV_ITEMS.filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`)).sort(
         (a, b) => b.href.length - a.href.length,
     )[0];

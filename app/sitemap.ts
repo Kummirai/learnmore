@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { MAGAZINES, programSlug } from "@/constants/relate";
+import { programSlug } from "@/constants/relate";
 import { getClubsCatalog } from "@/lib/clubs";
 import { getSports } from "@/lib/sports";
 import { getStoreItems } from "@/lib/store";
@@ -83,18 +83,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
-  const clubMagazines = (catalog?.clubs ?? []).map((club) => ({
-    url: `${SITE_URL}/magazines/${club.slug}`,
-    lastModified,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const magazines = MAGAZINES.flatMap((mag) => [
-    { url: `${SITE_URL}/${mag.slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.8 },
-    { url: `${SITE_URL}/library/${mag.slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 },
-  ]);
-
   const storeEntries = storeItems.map((item) => ({
     url: `${SITE_URL}/store/${item.id}`,
     lastModified,
@@ -131,8 +119,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...main,
     ...clubs,
     ...clubPrograms,
-    ...clubMagazines,
-    ...magazines,
     ...storeEntries,
     ...sportsTeams,
     ...sportsPlayers,

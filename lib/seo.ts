@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { getMagazine } from "@/constants/relate";
 import { getClub } from "@/lib/clubs";
 
 /**
- * SEO helpers — per-page titles/descriptions for clubs and magazines so
- * brand-name queries ("RelateWorld Pulse", "Footsteps magazine") resolve to
- * the right page instead of the default site title.
+ * SEO helpers — per-page titles/descriptions for clubs so brand-name
+ * queries ("RelateWorld Pulse") resolve to the right page instead of the
+ * default site title.
  */
 
 export const SITE_URL = "https://relateworld.org";
@@ -50,23 +49,3 @@ export async function clubMetadataFromSlug(slug: string): Promise<Metadata> {
     );
 }
 
-/** Metadata for a magazine landing page (e.g. /footsteps). */
-export function magazineMetadataFromSlug(slug: string): Metadata {
-    const mag = getMagazine(slug);
-    if (!mag) return {};
-    const title = `${mag.series} · ${mag.theme}`;
-    return siteMetadata(
-        {
-            title,
-            description: clipText(mag.summary),
-            openGraph: {
-                type: "website",
-                url: `${SITE_URL}/${mag.slug}`,
-                siteName: SITE_NAME,
-                title,
-                description: clipText(mag.summary),
-            },
-        },
-        `/${mag.slug}`,
-    );
-}

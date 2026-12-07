@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import { LuMenu, LuX, LuChevronDown, LuChevronRight } from "react-icons/lu";
 import JoinCta from "@/components/join/JoinCta";
 import UserAvatar from "./UserAvatar";
-import { useClubs } from "@/lib/useClubs";
 
 type NavItem = { link: string; path: string; children?: NavItem[] };
 type NavGroup = { link: string; short: string; items: NavItem[] };
@@ -58,11 +57,6 @@ const navGroups: NavGroup[] = [
     short: "Faith",
     items: [
       {
-        link: "Season Guides",
-        path: "/magazines/anchor",
-        children: [],
-      },
-      {
         link: "Prayer Requests",
         path: "/prayer-requests",
         children: [
@@ -90,7 +84,6 @@ const submenuId = (group: string, path: string) =>
   `nav-sub-${panelId(`${group} ${path}`)}`;
 
 export default function Navbar({ overlay = false }: { overlay?: boolean }) {
-  const { clubs, subClubs, loading } = useClubs();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -105,29 +98,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const groups: NavGroup[] = loading
-    ? navGroups
-    : navGroups.map((group) =>
-        group.link === "Faith"
-          ? {
-              ...group,
-              items: group.items.map((item) =>
-                item.link === "Season Guides"
-                  ? {
-                      ...item,
-                      children: [
-                        ...clubs.filter((c) => c.slug !== "sprout"),
-                        ...subClubs,
-                      ].map((c) => ({
-                        link: c.name,
-                        path: `/magazines/${c.slug}`,
-                      })),
-                    }
-                  : item,
-              ),
-            }
-          : group,
-      );
+  const groups: NavGroup[] = navGroups;
 
   const navItemKey = (group: string, item: NavItem) => `${group}:${item.path}`;
 

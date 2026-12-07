@@ -49,21 +49,13 @@ export default function MembershipBenefits({
       href: "/prayer",
       cta: "Open prayer",
     },
-    clubSlug
-      ? {
-          icon: LuLayers,
-          title: "Your club's season guide",
-          body: "Week-by-week outlines, memory verses and activities for the season your club is running right now.",
-          href: `/magazines/${clubSlug}`,
-          cta: "Read the guide",
-        }
-      : {
-          icon: LuLayers,
-          title: "Season guides & store",
-          body: "Every club publishes a season guide, and the store carries the apparel and accessories members wear.",
-          href: "/store",
-          cta: "Visit the store",
-        },
+    {
+      icon: LuLayers,
+      title: "Club skills pathways",
+      body: "Practical, week-by-week skills that help you grow in faith, life and work right where you are.",
+      href: clubSlug ? `/${clubSlug}` : "/education",
+      cta: clubSlug ? "Explore your club" : "See pathways",
+    },
   ];
 
   return (

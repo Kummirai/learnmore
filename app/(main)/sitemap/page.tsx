@@ -153,7 +153,6 @@ export default async function SitemapPage() {
         {
           title: "Season & events",
           links: [
-            { label: "Season guides", href: "/magazines/anchor" },
             { label: "Club events", href: "/events/clubs" },
             { label: "Calendar", href: "/calendar" },
           ],
