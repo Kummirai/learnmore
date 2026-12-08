@@ -2,9 +2,17 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import {
+  LuArrowRight,
+  LuBadgeCheck,
+  LuCircleCheck,
+  LuSmartphone,
+  LuTarget,
+  LuUsers,
+} from "react-icons/lu";
 
 import PageHero from "@/components/PageHero";
-import JoinCta from "@/components/join/JoinCta";
+import AppEnrollCta from "@/components/skills/AppEnrollCta";
 import GrowSkillsSection from "@/components/skills/GrowSkillsSection";
 import { getClub, getClubAccent } from "@/lib/clubs";
 import { getSkills } from "@/lib/skills";
@@ -15,29 +23,65 @@ type Params = { club: string };
 /** Skills come from the API at request time. */
 export const revalidate = 60;
 
+/**
+ * The web pages carry instructions only. Enrolment, requirement checklists,
+ * evidence uploads and badge progress are the mobile app's job, so nothing here
+ * reproduces them — the page explains a skill and hands the visitor to the app.
+ */
+const HOW_IT_WORKS = [
+  {
+    icon: LuTarget,
+    title: "One real output per skill",
+    body: "A skill is built around something you actually produce — a fund, a design portfolio, a working website — not hours of video.",
+  },
+  {
+    icon: LuCircleCheck,
+    title: "Levels you climb in order",
+    body: "Every skill opens at your club's first level. Each level has a short list of things to prove, and the next level unlocks when they're signed off.",
+  },
+  {
+    icon: LuBadgeCheck,
+    title: "Evidence, then sign-off",
+    body: "You capture the proof as you go — photos, links, amounts saved — and your leader reviews it. No self-declared ticks.",
+  },
+  {
+    icon: LuSmartphone,
+    title: "Worked in the app",
+    body: "Enrolling, ticking requirements, uploading evidence and watching your progress is all done in the Relate app, online or offline.",
+  },
+  {
+    icon: LuUsers,
+    title: "Walked with a leader",
+    body: "Your club leader sets the pace, checks your evidence and signs each requirement off at the weekly session.",
+  },
+];
+
+function levelTint(color: string): string {
+  return `linear-gradient(150deg, ${color}14 0%, #ffffff 72%)`;
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { club } = await params;
+  const description = clipText(
+    `What the ${capitalize(club)} skills framework covers, how each skill is worked and signed off, and how to start it in the Relate app.`,
+  );
   return siteMetadata(
-      {
+    {
+      title: `${capitalize(club)} Skills`,
+      description,
+      openGraph: {
+        type: "website",
+        url: `${SITE_URL}/${club}/skills`,
+        siteName: SITE_NAME,
         title: `${capitalize(club)} Skills`,
-        description: clipText(
-          `Every skill available in the ${capitalize(club)} framework — requirements and progress tracking.`,
-        ),
-        openGraph: {
-          type: "website",
-          url: `${SITE_URL}/${club}/skills`,
-          siteName: SITE_NAME,
-          title: `${capitalize(club)} Skills`,
-          description: clipText(
-            `Every skill available in the ${capitalize(club)} framework — requirements and progress tracking.`,
-          ),
-        },
+        description,
       },
-      `/${club}/skills`,
+    },
+    `/${club}/skills`,
   );
 }
 
@@ -64,6 +108,7 @@ export default async function SkillsPage({ params }: { params: Promise<Params> }
   }
   if (!targetClub) return <SkillsUnavailable clubSlug={club} />;
 
+  const clubName = targetClub.name;
   const clubVars = {
     "--club-accent": targetClub.color,
     "--club-accent-dark": targetClub.colorDark,
@@ -73,28 +118,18 @@ export default async function SkillsPage({ params }: { params: Promise<Params> }
     <div style={clubVars}>
       <PageHero
         style={clubVars}
-        title={`${targetClub.name} Skills`}
+        title={`${clubName} Skills`}
         mobileTitle="Skills"
-        tagline="Skills developed. Progress tracked."
-        description={`${catalog.count} skills across ${catalog.levels.length} levels in the ${targetClub.name} framework.`}
+        tagline="Skills explained here. Skills worked in the app."
+        description={`Read what each ${clubName} skill builds and how it is signed off, then enrol and track your progress in the Relate app.`}
         watermark={String(catalog.count)}
         actions={
           <>
-            <JoinCta
-              href={`/join?club=${targetClub.slug}`}
-              className={
-                "inline-flex items-center gap-2 bg-white text-navy px-6 py-3 rounded-full font-semibold text-sm hover:bg-white/90 transition-colors"
-              }
-            >
-              Join {targetClub.name}
-            </JoinCta>
-            <Link
-              href={`/${targetClub.slug}`}
-              className={
-                "inline-flex items-center gap-2 border border-white/25 text-white px-6 py-3 rounded-full font-semibold text-sm hover:border-white/60 transition-colors"
-              }
-            >
-              Back to {targetClub.name} →
+            <Link href="#how-it-works" className="btn-pill btn-light">
+              How it works
+            </Link>
+            <Link href="#levels" className="btn-pill btn-outline-light">
+              Browse the levels <LuArrowRight />
             </Link>
           </>
         }
@@ -113,18 +148,59 @@ export default async function SkillsPage({ params }: { params: Promise<Params> }
             <span className={"text-[11px] uppercase tracking-widest text-white/50"}>
               Back to
             </span>
-            {targetClub.name} ←
+            {clubName} ←
           </Link>
         }
       />
 
-      <section className={"flex-1 px-5 py-12 bg-white sm:px-6"}>
-        <div className={"max-w-6xl mx-auto"}>
-          {club === "sprout-tweens" && (
+      <section
+        id="how-it-works"
+        className="reveal bg-stage px-5 py-16 sm:px-6 md:py-24"
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center md:mx-0 md:text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-ink">
+              The {clubName} method
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy md:text-5xl">
+              Nothing on this page is a to-do list.
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-slate-gray md:text-lg">
+              These pages explain what each skill is for and what you&apos;ll be
+              able to show at the end of it. The doing — enrolling, proving each
+              requirement, uploading evidence and watching your progress —
+              happens inside the Relate app with your leader.
+            </p>
+          </div>
+
+          <div className="reveal reveal-stagger mt-14 grid gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
+            {HOW_IT_WORKS.map(({ title, body, icon: Icon }) => (
+              <article
+                key={title}
+                className="stagger-item border-t-2 border-cyan/60 pt-5"
+              >
+                <span className="grid size-11 place-items-center rounded-2xl bg-[linear-gradient(135deg,#13c5dd_0%,#0fa3c4_100%)] text-xl text-white shadow-[0_6px_16px_rgba(15,163,196,0.28)]">
+                  <Icon />
+                </span>
+                <h3 className="mt-4 font-display text-base font-bold leading-snug text-navy">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-gray">
+                  {body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {club === "sprout-tweens" && (
+        <section className="bg-stage px-5 pb-16 sm:px-6 md:pb-24">
+          <div className="mx-auto max-w-6xl">
             <Link
               href={"/sprout-tweens/skills/sprout_03_programming/learn"}
               className={
-                "group relative mb-10 block overflow-hidden bg-deep-navy p-6 text-white md:p-8"
+                "group relative block overflow-hidden bg-deep-navy p-6 text-white md:p-8"
               }
             >
               <span
@@ -159,150 +235,156 @@ export default async function SkillsPage({ params }: { params: Promise<Params> }
                 </span>
               </div>
             </Link>
-          )}
-          {catalog.levels.map((level) => {
-            const levelSkills = catalog.skillsByLevel(level.id);
-            if (levelSkills.length === 0) return null;
-            return (
-              <div
-                key={level.id}
-                id={`level-${level.id}`}
-                className={"mb-14 scroll-mt-6 last:mb-0"}
-              >
-                <div className={"mb-5"}>
-                  <span
-                    className={"text-xs uppercase tracking-widest font-medium"}
-                    style={{ color: level.colorDark }}
-                  >
-                    Level {level.order} · {level.name}
-                  </span>
-                  <h2
-                    className={
-                      "text-2xl md:text-3xl font-semibold text-gray-800 mt-1"
-                    }
-                  >
-                    {level.name} skills
-                  </h2>
+          </div>
+        </section>
+      )}
+
+      <section id="levels" className="bg-white px-5 pt-16 pb-6 sm:px-6 md:pt-24 md:pb-10">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="mx-auto max-w-2xl text-center md:mx-0 md:text-left">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-ink">
+                {catalog.levels.length} levels · {catalog.count} skills
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy md:text-5xl">
+                Pick a skill, read the instructions.
+              </h2>
+            </div>
+            <p className="mx-auto max-w-md text-center text-sm leading-relaxed text-slate-gray md:mx-0 md:text-left md:text-base">
+              Open any skill to see what it builds, how its levels work and what
+              you&apos;ll hand your leader. Then enrol in the app.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {catalog.levels.map((level, index) => {
+        const levelSkills = catalog.skillsByLevel(level.id);
+        if (levelSkills.length === 0) return null;
+        const name = level.name?.trim() || `Level ${level.order}`;
+        // "Level 1" twice in a row reads as a stutter.
+        const numbered = new RegExp(`^level\\s*${level.order}$`, "i").test(name);
+        return (
+          <section
+            key={level.id}
+            className="px-5 py-12 sm:px-6 md:py-16"
+            style={{ background: levelTint(level.color ?? targetClub.color) }}
+          >
+            <div className="mx-auto max-w-6xl">
+              <div className="mb-7 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <span
+                  className="font-display text-4xl font-black leading-none md:text-5xl"
+                  style={{ color: level.colorDark, opacity: 0.22 }}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  {!numbered && (
+                    <p
+                      className="text-xs font-semibold uppercase tracking-[0.2em]"
+                      style={{ color: level.colorDark }}
+                    >
+                      Level {level.order}
+                    </p>
+                  )}
+                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-navy md:text-4xl">
+                    {name}
+                  </h3>
                   {level.description && (
-                    <p className={"text-gray-500 text-sm max-w-2xl mt-1.5"}>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-gray md:text-base">
                       {level.description}
                     </p>
                   )}
                 </div>
+              </div>
 
-                <div
-                  className={
-                    "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-                  }
-                >
-                  {levelSkills.map((skill) => (
-                    <Link
-                      key={skill.id}
-                      href={`/${club}/skills/${skill.id}`}
-                      className={
-                        "group block rounded-2xl bg-white p-3 transition-colors hover:bg-alice-blue/40"
-                      }
-                    >
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {levelSkills.map((skill) => (
+                  <Link
+                    key={skill.id}
+                    href={`/${club}/skills/${skill.id}`}
+                    className={
+                      "group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_3px_rgba(11,25,44,0.05)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_rgba(11,25,44,0.12)]"
+                    }
+                  >
+                    <span className={"relative block h-40 overflow-hidden"}>
                       <span
-                        className={
-                          "relative block h-44 overflow-hidden rounded-2xl"
-                        }
+                        className={"absolute inset-0"}
                         style={{
                           background: `linear-gradient(135deg, ${level.colorDark ?? targetClub.colorDark} 0%, ${targetClub.color} 100%)`,
                         }}
-                      >
-                        {skill.image ? (
-                          <Image
-                            src={skill.image}
-                            alt=""
-                            fill
-                            sizes={
-                              "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            }
-                            className={"object-cover"}
-                          />
-                        ) : (
-                          <span
-                            className={"absolute inset-0 flex items-center justify-center"}
-                          >
-                            <span
-                              className={
-                                "text-4xl font-black text-white/20"
-                              }
-                            >
-                              {skill.name[0]}
-                            </span>
+                      />
+                      {skill.image ? (
+                        <Image
+                          src={skill.image}
+                          alt=""
+                          fill
+                          sizes={
+                            "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          }
+                          className={"relative object-cover"}
+                        />
+                      ) : (
+                        <span
+                          className={"relative flex h-full items-center justify-center"}
+                        >
+                          <span className={"text-4xl font-black text-white/25"}>
+                            {skill.name[0]}
                           </span>
-                        )}
-                      </span>
+                        </span>
+                      )}
+                      {skill.type === "Compulsory" && (
+                        <span
+                          className={
+                            "absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-navy"
+                          }
+                        >
+                          Core skill
+                        </span>
+                      )}
+                    </span>
 
-                      <span className={"block px-2 pb-1 pt-4"}>
-                        <span
-                          className={
-                            "flex items-center gap-2 text-xs text-gray-500"
-                          }
-                        >
-                          <span
-                            className={"size-2.5 shrink-0 rounded-full"}
-                            style={{ backgroundColor: level.color ?? targetClub.color }}
-                            aria-hidden={"true"}
-                          />
-                          <span
-                            className={
-                              skill.type === "Compulsory"
-                                ? "font-bold text-navy"
-                                : undefined
-                            }
-                          >
-                            {skill.type
-                              ? `${skill.type} · ${level.name}`
-                              : `${level.name} · Skill`}
-                          </span>
-                        </span>
-                        <span
-                          className={
-                            "mt-1.5 flex items-center justify-between gap-3"
-                          }
-                        >
-                          <span
-                            className={
-                              "block font-bold text-gray-800 text-[17px] leading-snug group-hover:text-cyan-dark transition-colors"
-                            }
-                          >
-                            {skill.name}
-                          </span>
-                          <span
-                            aria-hidden={"true"}
-                            className={
-                              "shrink-0 text-sm font-semibold text-cyan opacity-0 group-hover:opacity-100 transition-opacity"
-                            }
-                          >
-                            →
-                          </span>
-                        </span>
-                        {skill.description && (
-                          <span
-                            className={
-                              "mt-2 block text-sm text-gray-500 leading-snug line-clamp-2"
-                            }
-                          >
-                            {skill.description}
-                          </span>
-                        )}
-                        <span
-                          className={
-                            "mt-2 block text-sm text-gray-500 leading-snug line-clamp-2"
-                          }
-                        >
-                          {skill.requirements.length > 0 ? skill.requirements[0].text : ""}
-                        </span>
+                    <span className={"flex flex-1 flex-col p-5"}>
+                      <span className="block font-display text-lg font-bold leading-snug text-navy group-hover:text-cyan-dark transition-colors">
+                        {skill.name}
                       </span>
-                    </Link>
-                  ))}
-                </div>
+                      {skill.description && (
+                        <span
+                          className={
+                            "mt-2 block text-sm leading-relaxed text-slate-gray line-clamp-3"
+                          }
+                        >
+                          {skill.description}
+                        </span>
+                      )}
+                      {skill.output && (
+                        <span className="mt-4 block border-t border-line pt-3 text-sm leading-relaxed text-navy">
+                          <span className="block text-[11px] font-bold uppercase tracking-widest text-gray-400">
+                            You walk away with
+                          </span>
+                          <span className="mt-1 block line-clamp-2">{skill.output}</span>
+                        </span>
+                      )}
+                      <span
+                        className="mt-4 flex items-center gap-1.5 text-sm font-semibold group-hover:gap-2.5 transition-all"
+                        style={{ color: level.colorDark ?? targetClub.colorDark }}
+                      >
+                        Read the instructions
+                        <LuArrowRight className="size-4" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </Link>
+                ))}
               </div>
-            );
-          })}
+            </div>
+          </section>
+        );
+      })}
+
+      <AppEnrollCta clubSlug={targetClub.slug} clubName={clubName} />
+
+      <section className="bg-stage px-5 py-16 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl">
           <GrowSkillsSection />
         </div>
       </section>
@@ -323,8 +405,8 @@ async function SkillsUnavailable({ clubSlug }: { clubSlug: string }) {
         style={clubVars}
         title={`${capitalize(clubSlug)} Skills`}
         mobileTitle="Skills"
-        tagline="Skills developed. Progress tracked."
-        description="Browse skills, requirements and track your progress."
+        tagline="Skills explained here. Skills worked in the app."
+        description="Read what each skill builds and how it is signed off, then enrol in the Relate app."
         meta={[{ label: "Club", value: capitalize(clubSlug) }]}
       />
 
