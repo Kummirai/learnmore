@@ -43,3 +43,7 @@ next-env.d.ts
 # large app binaries (hosted externally, not in git)
 public/relate-app.apk
 public/downloads/*.apk
+
+# build:pwa copies all of mobile_app/dist, which can carry stale native bundles
+public/app/_expo/static/js/android/
+public/app/_expo/static/js/ios/
