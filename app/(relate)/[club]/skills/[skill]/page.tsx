@@ -290,7 +290,12 @@ export default async function SkillDetailPage({
               wide ? "aspect-[16/10] md:aspect-[3/2]" : "aspect-[4/3]"
             } ${imageRight ? "md:order-2" : ""}`}
           >
-            <SkillPhoto skill={entry} fallback={name} />
+            <SkillPhoto
+              skill={entry}
+              fallback={name}
+              image={lvl.image}
+              alt={`${entry.name} — ${name}`}
+            />
             <span
               className="absolute bottom-4 left-4 grid size-11 place-items-center rounded-2xl text-xl text-white shadow-sm"
               style={{

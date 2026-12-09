@@ -6,6 +6,7 @@ import JoinCta from "@/components/join/JoinCta";
 import { APP_VERSION, LATEST_APK_URL } from "@/lib/app-version";
 
 const ACCENT = "var(--club-accent,#13c5dd)";
+const ACCENT_DARK = "var(--club-accent-dark,#0a7e99)";
 
 /** The whole point of the page: the reading is here, the doing is in the app. */
 const STEPS = [
@@ -48,11 +49,11 @@ export default function AppEnrollCta({
   return (
     <section
       id="get-the-app"
-      className="relative scroll-mt-6 overflow-hidden bg-navy px-5 py-16 text-white sm:px-6 md:py-24"
+      className="relative scroll-mt-6 overflow-hidden bg-stage px-5 py-16 text-navy sm:px-6 md:py-24"
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full opacity-30 blur-3xl"
+        className="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full opacity-[0.16] blur-3xl"
         style={{ background: `radial-gradient(circle, ${ACCENT} 0%, transparent 65%)` }}
       />
       <span
@@ -63,13 +64,13 @@ export default function AppEnrollCta({
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-light">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-ink">
             {eyebrow}
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-tight md:text-5xl">
             {heading}
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-white/80 md:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-slate-gray md:text-lg">
             {copy}
           </p>
 
@@ -79,13 +80,13 @@ export default function AppEnrollCta({
                 <span
                   className="grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold"
                   style={{
-                    background: `color-mix(in srgb, ${ACCENT} 22%, transparent)`,
-                    color: ACCENT,
+                    background: `color-mix(in srgb, ${ACCENT_DARK} 12%, transparent)`,
+                    color: ACCENT_DARK,
                   }}
                 >
                   {i + 1}
                 </span>
-                <span className="text-sm leading-relaxed text-white/75">
+                <span className="text-sm leading-relaxed text-slate-gray">
                   {line}
                 </span>
               </li>
@@ -95,21 +96,21 @@ export default function AppEnrollCta({
 
         <div className="mx-auto w-full max-w-sm lg:mx-0 lg:ml-auto">
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <a href={LATEST_APK_URL} download className="btn-pill btn-light w-full">
+            <a href={LATEST_APK_URL} download className="btn-pill btn-signin w-full">
               <FaAndroid className="text-lg" />
               Download for Android
             </a>
             <JoinCta
               href={`/join?club=${clubSlug}`}
-              className="btn-pill btn-outline-light w-full"
+              className="btn-pill w-full border border-line bg-white text-navy hover:border-cyan-ink"
             >
               Join {clubName}
             </JoinCta>
           </div>
 
-          <div className="mt-7 border-t border-white/10 pt-6">
-            <IosPwaInstallCta tone="dark" align="left" />
-            <p className="mt-4 flex flex-wrap items-center gap-2 text-xs leading-relaxed text-white/55">
+          <div className="mt-7 border-t border-line pt-6">
+            <IosPwaInstallCta align="left" />
+            <p className="mt-4 flex flex-wrap items-center gap-2 text-xs leading-relaxed text-slate-gray">
               <LuArrowDownToLine className="size-4 shrink-0" />
               Free · Android 8.0+ · v{APP_VERSION.latestVersion} ·
               iPhone installs from Safari

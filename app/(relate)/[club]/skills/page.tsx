@@ -286,7 +286,13 @@ function SkillSection({
 }) {
   const Icon = skillIcon(skill.icon);
   const imageRight = index % 2 === 1;
-  const points = (skill.requirements ?? []).filter((r) => r.text).slice(0, 3);
+  const points = (
+    (skill.levels?.length
+      ? skill.levels.flatMap((level) => level.requirements ?? [])
+      : skill.requirements) ?? []
+  )
+    .filter((r) => r.text)
+    .slice(0, 3);
 
   return (
     <section

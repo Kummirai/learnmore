@@ -6,16 +6,23 @@ import type { Skill } from "@/lib/skills";
 export default function SkillPhoto({
   skill,
   fallback,
+  image,
+  alt,
 }: {
   skill?: Skill;
   fallback: string;
+  /** Overrides the skill photo — used for per-level artwork. */
+  image?: string;
+  alt?: string;
 }) {
+  const src = image ?? skill?.image;
+
   return (
     <div className="relative h-full w-full bg-[linear-gradient(135deg,var(--club-accent)_0%,var(--club-accent-dark)_100%)]">
-      {skill?.image ? (
+      {src ? (
         <Image
-          src={skill.image}
-          alt={skill.name}
+          src={src}
+          alt={alt ?? skill?.name ?? fallback}
           fill
           sizes="(max-width: 768px) 100vw, 560px"
           className="object-cover"

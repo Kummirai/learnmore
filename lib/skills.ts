@@ -33,6 +33,8 @@ export type SkillLevelEntry = {
   color: string;
   colorDark: string;
   description?: string;
+  /** Optional artwork for this level; falls back to the skill's own image. */
+  image?: string;
   requirements: SkillRequirement[];
 };
 
