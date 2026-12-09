@@ -139,7 +139,7 @@ export default function PageHero({
           "relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-6 min-h-screen flex flex-col justify-center py-16"
         }
       >
-        <div className={"flex flex-col gap-3 text-center md:text-left"}>
+        <div className={"flex flex-col gap-5 text-center md:text-left"}>
           {/* Reserved whitespace where tag pills used to sit — titles stay aligned without the tags. */}
           <div aria-hidden={"true"}>
             <span className={"block h-[30px]"} />
@@ -193,7 +193,7 @@ export default function PageHero({
           {actions && (
             <div
               className={
-                "flex flex-col items-center gap-5 mt-3 md:flex-row md:items-center md:justify-start"
+                "flex flex-col items-center gap-5 mt-4 md:flex-row md:items-center md:justify-start"
               }
             >
               {actions}

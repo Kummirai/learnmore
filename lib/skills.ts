@@ -125,6 +125,15 @@ export type Skill = {
   levels: SkillLevelEntry[];
 };
 
+/** One lesson of a lesson-based skill, as the public outline exposes it. */
+export type SkillLesson = {
+  order: number;
+  month: number;
+  title: string;
+  status: "published" | "coming_soon";
+  task: { title: string; instruction: string } | null;
+};
+
 export type SkillProgress = {
   checks: boolean[];
   criteria?: boolean[][];

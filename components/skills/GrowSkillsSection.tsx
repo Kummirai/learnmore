@@ -1,92 +1,163 @@
-import { LuArrowUpRight, LuBadgeCheck, LuBookOpen, LuGraduationCap, LuLaptop } from "react-icons/lu";
+import type { IconType } from "react-icons";
+import {
+  LuArrowUpRight,
+  LuCode,
+  LuCpu,
+  LuGraduationCap,
+  LuLibrary,
+  LuTerminal,
+  LuVideo,
+  LuGlobe,
+} from "react-icons/lu";
 
-const LINKS = [
+type Brand = {
+  name: string;
+  tagline: string;
+  body: string;
+  href: string;
+  icon: IconType;
+  accent: string;
+  /** Where Relate points learners at them. */
+  usedFor: string;
+};
+
+/**
+ * The institutions Relate recommends after (and alongside) the club curriculum.
+ * The four platforms mirror the app's skill-resources list; the rest come from
+ * the `learningProvider` fields on the skills catalogue.
+ */
+const BRANDS: Brand[] = [
   {
-    icon: LuBookOpen,
-    title: "Browse all free courses",
-    body: "160+ self-paced courses across business, computer science, maths, science and more.",
-    href: "https://www.saylor.org/CourseCatalog",
+    name: "Saylor University",
+    tagline: "Free university-level courses",
+    body: "Formerly Saylor Academy, this nonprofit has offered tuition-free, self-paced courses since 2008. 160+ courses, free completion certificates, and ACE-recommended college credit through $5 proctored exams.",
+    href: "https://www.saylor.org",
+    icon: LuLibrary,
+    accent: "#244A7A",
+    usedFor: "Any club member ready for university-level study",
   },
   {
-    icon: LuLaptop,
-    title: "Computer Science · 17 courses",
-    body: "Programming, software engineering and IT foundations to build on your club skills.",
-    href: "https://learn.saylor.org/course/index.php?categoryid=9",
+    name: "ALX Africa",
+    tagline: "Affordable tech training for Africa",
+    body: "Intensive programmes in software engineering, data science, AI and cloud — funded by the Mastercard Foundation.",
+    href: "https://www.alxafrica.com",
+    icon: LuGlobe,
+    accent: "#020D43",
+    usedFor: "Serious tech careers after Surge",
   },
   {
+    name: "BYU-Pathway Worldwide",
+    tagline: "Online certificates and degrees",
+    body: "Affordable, faith-based higher education — certificates and degrees in business, technology, communication and health, available in 180+ countries.",
+    href: "https://www.byupathway.edu",
     icon: LuGraduationCap,
-    title: "Specialization programs",
-    body: "11 focused tracks built around in-demand workplace skills.",
-    href: "https://learn.saylor.org/enrol/programs/catalogue/index.php",
+    accent: "#B8860B",
+    usedFor: "Accredited qualifications while you work",
   },
   {
-    icon: LuBadgeCheck,
-    title: "Certificates & college credit",
-    body: "Free completion certificates, plus ACE-recommended credit through $5 proctored exams.",
-    href: "https://www.saylor.org/Credit",
+    name: "freeCodeCamp",
+    tagline: "1,000+ free coding certifications",
+    body: "An entirely free, self-paced curriculum — web development, Python, data science and more — with verified certificates.",
+    href: "https://www.freecodecamp.org",
+    icon: LuCode,
+    accent: "#1b1b32",
+    usedFor: "Programming, from the Sprout portal upwards",
+  },
+  {
+    name: "Cisco Networking Academy",
+    tagline: "Introduction to Data Science, free",
+    body: "Cisco's free data-science course is the curriculum behind the club's Data Science skills, taught by volunteer mentors.",
+    href: "https://www.netacad.com/courses/introduction-data-science?courseLang=en-US",
+    icon: LuCpu,
+    accent: "#0a7e99",
+    usedFor: "Sprout and Surge Data Science",
+  },
+  {
+    name: "The Odin Project",
+    tagline: "Full Stack JavaScript curriculum",
+    body: "An open, project-based path from HTML to deployed applications — the learning source for the club's software track.",
+    href: "https://www.theodinproject.com",
+    icon: LuTerminal,
+    accent: "#0a7e99",
+    usedFor: "Surge: Software & Web Development",
+  },
+  {
+    name: "YouTube Creator Academy",
+    tagline: "Official creator guidance",
+    body: "YouTube's own lessons on filming, publishing, analytics and growing a channel responsibly.",
+    href: "https://creatoracademy.youtube.com/",
+    icon: LuVideo,
+    accent: "#0a7e99",
+    usedFor: "Surge: Video Editing & Channel Production",
   },
 ];
 
-const STATS = ["160+ free courses", "100% free", "Self-paced", "Free certificates"];
-
 /**
- * Curated next-step learning — Saylor University (formerly Saylor Academy).
- * A nonprofit offering free, self-paced university-level courses since 2008.
+ * Curated next-step learning — the institutions Relate points ambitious
+ * members towards once the club curriculum is not enough.
  */
 export default function GrowSkillsSection() {
   return (
-    <section className="mt-4 border-t border-gray-100 pt-12" aria-labelledby="grow-skills">
-      <div className="rounded-3xl bg-navy px-6 py-8 text-white md:px-10 md:py-10">
-        <span className="inline-block rounded-full border border-cyan/40 bg-cyan/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-light">
+    <div aria-labelledby="grow-skills">
+      <div className="mx-auto max-w-3xl text-center md:mx-0 md:text-left">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-ink">
           Grow your skills
-        </span>
-        <h2 id="grow-skills" className="mt-4 max-w-3xl text-2xl font-black leading-tight md:text-3xl">
-          Free university-level learning with Saylor University
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/70 md:text-base">
-          Formerly Saylor Academy, this nonprofit has offered tuition-free, self-paced courses
-          since 2008. With 160+ courses and more than 3 million learners, it is a serious next
-          step after the club curriculum — free certificates included, and ACE-recommended
-          college credit available.
         </p>
-
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-wider text-white/60">
-          {STATS.map((stat) => (
-            <li key={stat} className="flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-cyan" aria-hidden="true" />
-              {stat}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {LINKS.map(({ icon: Icon, title, body, href }) => (
-            <a
-              key={href}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:border-cyan/50 hover:bg-white/10"
-            >
-              <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-cyan/15 text-cyan-light">
-                <Icon className="size-4" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-3">
-                  <span className="text-sm font-bold text-white">{title}</span>
-                  <LuArrowUpRight className="size-4 shrink-0 text-white/40 transition-colors group-hover:text-cyan-light" aria-hidden="true" />
-                </span>
-                <span className="mt-1 block text-xs leading-relaxed text-white/60">{body}</span>
-              </span>
-            </a>
-          ))}
-        </div>
-
-        <p className="mt-5 text-[11px] leading-relaxed text-white/40">
-          Saylor University is an independent nonprofit. Relate links to these free resources for
-          ambitious learners — always confirm credit transfer with your own institution.
+        <h2
+          id="grow-skills"
+          className="mt-3 font-display text-3xl font-bold tracking-tight text-navy md:text-5xl"
+        >
+          The clubs are not the ceiling.
+        </h2>
+        <p className="mt-5 text-base leading-relaxed text-slate-gray md:text-lg">
+          Free and affordable institutions our members work through after — or
+          alongside — the club curriculum. Most are self-paced, and several
+          carry certificates you can put on a CV.
         </p>
       </div>
-    </section>
+
+      <div className="reveal reveal-stagger mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {BRANDS.map(({ name, tagline, body, href, icon: Icon, accent, usedFor }) => (
+          <a
+            key={name}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className="stagger-item group flex flex-col rounded-3xl border border-line bg-white p-6 shadow-[0_1px_3px_rgba(11,25,44,0.05)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_rgba(11,25,44,0.12)]"
+          >
+            <span
+              className="grid size-11 place-items-center rounded-2xl text-xl"
+              style={{ background: `${accent}1a`, color: accent }}
+            >
+              <Icon />
+            </span>
+            <h3 className="mt-4 font-display text-lg font-bold leading-snug text-navy">
+              {name}
+            </h3>
+            <p className="mt-1 text-sm font-semibold" style={{ color: accent }}>
+              {tagline}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-gray">{body}</p>
+            <p className="mt-auto pt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400">
+              {usedFor}
+            </p>
+            <span className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-navy">
+              Visit site
+              <LuArrowUpRight
+                className="size-4 text-gray-400 transition-colors group-hover:text-cyan-dark"
+                aria-hidden="true"
+              />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <p className="mt-8 text-xs leading-relaxed text-slate-gray">
+        Relate is not affiliated with, endorsed by, or sponsored by these
+        organisations — they are listed as learning opportunities. Costs,
+        availability and credit transfer change, so confirm the details on their
+        own sites.
+      </p>
+    </div>
   );
 }

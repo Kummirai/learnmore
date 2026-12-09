@@ -1,22 +1,30 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import {
   LuArrowRight,
-  LuBadgeCheck,
+  LuBookOpen,
   LuCircleCheck,
+  LuListChecks,
+  LuLock,
   LuSmartphone,
-  LuTarget,
   LuUsers,
 } from "react-icons/lu";
 
 import PageHero from "@/components/PageHero";
 import AppEnrollCta from "@/components/skills/AppEnrollCta";
 import GrowSkillsSection from "@/components/skills/GrowSkillsSection";
+import SkillPhoto from "@/components/skills/SkillPhoto";
 import { getClub, getClubAccent } from "@/lib/clubs";
-import { getSkills } from "@/lib/skills";
+import { getSkills, type Skill } from "@/lib/skills";
 import { clipText, siteMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { WHITE_TAGLINE_SLUGS } from "@/constants/relate";
+import {
+  capitalize,
+  levelTint,
+  shortTitle,
+  skillIcon,
+} from "@/components/skills/skillCopy";
 
 type Params = { club: string };
 
@@ -24,41 +32,37 @@ type Params = { club: string };
 export const revalidate = 60;
 
 /**
- * The web pages carry instructions only. Enrolment, requirement checklists,
- * evidence uploads and badge progress are the mobile app's job, so nothing here
- * reproduces them — the page explains a skill and hands the visitor to the app.
+ * The web pages explain a skill — what it is for and what it asks of you — but
+ * nothing here is interactive. Enrolment, answers, evidence and badges belong
+ * to the mobile app.
  */
 const HOW_IT_WORKS = [
   {
-    icon: LuTarget,
-    title: "One real output per skill",
-    body: "A skill is built around something you actually produce — a fund, a design portfolio, a working website — not hours of video.",
+    icon: LuBookOpen,
+    title: "The teaching comes first",
+    body: "Every skill opens with something to read before anything you fill in.",
   },
   {
-    icon: LuCircleCheck,
-    title: "Levels you climb in order",
-    body: "Every skill opens at your club's first level. Each level has a short list of things to prove, and the next level unlocks when they're signed off.",
+    icon: LuLock,
+    title: "You answer for yourself",
+    body: "Your own answers stay yours until both sides have submitted them.",
   },
   {
-    icon: LuBadgeCheck,
-    title: "Evidence, then sign-off",
-    body: "You capture the proof as you go — photos, links, amounts saved — and your leader reviews it. No self-declared ticks.",
-  },
-  {
-    icon: LuSmartphone,
-    title: "Worked in the app",
-    body: "Enrolling, ticking requirements, uploading evidence and watching your progress is all done in the Relate app, online or offline.",
+    icon: LuListChecks,
+    title: "A task you actually do",
+    body: "Each step ends with something small you do in real life, then a check-in so you know it happened.",
   },
   {
     icon: LuUsers,
-    title: "Walked with a leader",
-    body: "Your club leader sets the pace, checks your evidence and signs each requirement off at the weekly session.",
+    title: "Someone is watching",
+    body: "A spouse, an accountability partner or your club leader sees the work and asks about it.",
+  },
+  {
+    icon: LuSmartphone,
+    title: "All of it in the app",
+    body: "Enrolling, answering, ticking and your badge happen in the Relate app. This page explains the skill.",
   },
 ];
-
-function levelTint(color: string): string {
-  return `linear-gradient(150deg, ${color}14 0%, #ffffff 72%)`;
-}
 
 export async function generateMetadata({
   params,
@@ -67,7 +71,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { club } = await params;
   const description = clipText(
-    `What the ${capitalize(club)} skills framework covers, how each skill is worked and signed off, and how to start it in the Relate app.`,
+    `Every ${capitalize(club)} skill in one place: what it is for, what it asks of you and how it is signed off — then enrol in the Relate app.`,
   );
   return siteMetadata(
     {
@@ -83,12 +87,6 @@ export async function generateMetadata({
     },
     `/${club}/skills`,
   );
-}
-
-function capitalize(str: string): string {
-  return str
-    .replace(/^./, (c) => c.toUpperCase())
-    .replace(/-./g, (m) => m[1].toUpperCase());
 }
 
 export default async function SkillsPage({ params }: { params: Promise<Params> }) {
@@ -113,64 +111,52 @@ export default async function SkillsPage({ params }: { params: Promise<Params> }
     "--club-accent": targetClub.color,
     "--club-accent-dark": targetClub.colorDark,
   } as CSSProperties;
+  const numericAge = targetClub.ageRange.match(/^[\d–+ ]+/) ? targetClub.ageRange : null;
 
   return (
     <div style={clubVars}>
       <PageHero
+        bgImage={targetClub.heroImage}
         style={clubVars}
         title={`${clubName} Skills`}
         mobileTitle="Skills"
-        tagline="Skills explained here. Skills worked in the app."
-        description={`Read what each ${clubName} skill builds and how it is signed off, then enrol and track your progress in the Relate app.`}
-        watermark={String(catalog.count)}
+        tagline="Learn it here. Lead it in the app."
+        taglineWhite={WHITE_TAGLINE_SLUGS.has(club)}
+        description={targetClub.description}
+        watermark={numericAge ? numericAge.replace(" yrs", "").trim() : undefined}
         actions={
           <>
-            <Link href="#how-it-works" className="btn-pill btn-light">
-              How it works
+            <Link href="#skills" className="btn-pill btn-light">
+              See the skills
             </Link>
-            <Link href="#levels" className="btn-pill btn-outline-light">
-              Browse the levels <LuArrowRight />
+            <Link href="#get-the-app" className="btn-pill btn-outline-light">
+              Get the app <LuArrowRight />
             </Link>
           </>
-        }
-        meta={[
-          { label: "Skills", value: String(catalog.count) },
-          { label: "Levels", value: String(catalog.levels.length) },
-          { label: "Age group", value: targetClub.ageRange },
-        ]}
-        metaEnd={
-          <Link
-            href={`/${targetClub.slug}`}
-            className={
-              "inline-flex items-center gap-2 font-medium text-white hover:text-cyan-light transition-colors"
-            }
-          >
-            <span className={"text-[11px] uppercase tracking-widest text-white/50"}>
-              Back to
-            </span>
-            {clubName} ←
-          </Link>
         }
       />
 
       <section
-        id="how-it-works"
+        id="method"
         className="reveal bg-stage px-5 py-16 sm:px-6 md:py-24"
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-3xl text-center md:mx-0 md:text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-ink">
-              The {clubName} method
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy md:text-5xl">
-              Nothing on this page is a to-do list.
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-slate-gray md:text-lg">
-              These pages explain what each skill is for and what you&apos;ll be
-              able to show at the end of it. The doing — enrolling, proving each
-              requirement, uploading evidence and watching your progress —
-              happens inside the Relate app with your leader.
-            </p>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-ink">
+                The {clubName} method
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy md:text-5xl">
+                A skill is something you do, not something you read.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-slate-gray md:text-lg">
+                Every {clubName} skill runs the same way: something to read, your
+                own answers, one small task you actually do, and someone who asks
+                about it. You read it here; you do it in the Relate app.
+              </p>
+            </div>
+
+            <SkillPhoto skill={catalog.skills.find((s) => s.image)} fallback={clubName} />
           </div>
 
           <div className="reveal reveal-stagger mt-14 grid gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
@@ -239,156 +225,142 @@ export default async function SkillsPage({ params }: { params: Promise<Params> }
         </section>
       )}
 
-      <section id="levels" className="bg-white px-5 pt-16 pb-6 sm:px-6 md:pt-24 md:pb-10">
+      <section id="skills" className="bg-white px-5 pt-16 pb-6 sm:px-6 md:pt-24 md:pb-10">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="mx-auto max-w-2xl text-center md:mx-0 md:text-left">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-ink">
-                {catalog.levels.length} levels · {catalog.count} skills
+                {catalog.count} skills
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy md:text-5xl">
-                Pick a skill, read the instructions.
+                Pick the one you want first.
               </h2>
             </div>
             <p className="mx-auto max-w-md text-center text-sm leading-relaxed text-slate-gray md:mx-0 md:text-left md:text-base">
-              Open any skill to see what it builds, how its levels work and what
-              you&apos;ll hand your leader. Then enrol in the app.
+              Open a skill to read what it is for, what it asks of you and how
+              it is signed off.
             </p>
           </div>
         </div>
       </section>
 
-      {catalog.levels.map((level, index) => {
-        const levelSkills = catalog.skillsByLevel(level.id);
-        if (levelSkills.length === 0) return null;
-        const name = level.name?.trim() || `Level ${level.order}`;
-        // "Level 1" twice in a row reads as a stutter.
-        const numbered = new RegExp(`^level\\s*${level.order}$`, "i").test(name);
+      {catalog.skills.map((skill, index) => {
+        const level = catalog.getLevel(skill.levelId);
+        const color = level?.color ?? targetClub.color;
+        const ink = level?.colorDark ?? targetClub.colorDark;
         return (
-          <section
-            key={level.id}
-            className="px-5 py-12 sm:px-6 md:py-16"
-            style={{ background: levelTint(level.color ?? targetClub.color) }}
-          >
-            <div className="mx-auto max-w-6xl">
-              <div className="mb-7 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                <span
-                  className="font-display text-4xl font-black leading-none md:text-5xl"
-                  style={{ color: level.colorDark, opacity: 0.22 }}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0">
-                  {!numbered && (
-                    <p
-                      className="text-xs font-semibold uppercase tracking-[0.2em]"
-                      style={{ color: level.colorDark }}
-                    >
-                      Level {level.order}
-                    </p>
-                  )}
-                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-navy md:text-4xl">
-                    {name}
-                  </h3>
-                  {level.description && (
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-gray md:text-base">
-                      {level.description}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {levelSkills.map((skill) => (
-                  <Link
-                    key={skill.id}
-                    href={`/${club}/skills/${skill.id}`}
-                    className={
-                      "group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_3px_rgba(11,25,44,0.05)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_rgba(11,25,44,0.12)]"
-                    }
-                  >
-                    <span className={"relative block h-40 overflow-hidden"}>
-                      <span
-                        className={"absolute inset-0"}
-                        style={{
-                          background: `linear-gradient(135deg, ${level.colorDark ?? targetClub.colorDark} 0%, ${targetClub.color} 100%)`,
-                        }}
-                      />
-                      {skill.image ? (
-                        <Image
-                          src={skill.image}
-                          alt=""
-                          fill
-                          sizes={
-                            "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          }
-                          className={"relative object-cover"}
-                        />
-                      ) : (
-                        <span
-                          className={"relative flex h-full items-center justify-center"}
-                        >
-                          <span className={"text-4xl font-black text-white/25"}>
-                            {skill.name[0]}
-                          </span>
-                        </span>
-                      )}
-                      {skill.type === "Compulsory" && (
-                        <span
-                          className={
-                            "absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-navy"
-                          }
-                        >
-                          Core skill
-                        </span>
-                      )}
-                    </span>
-
-                    <span className={"flex flex-1 flex-col p-5"}>
-                      <span className="block font-display text-lg font-bold leading-snug text-navy group-hover:text-cyan-dark transition-colors">
-                        {skill.name}
-                      </span>
-                      {skill.description && (
-                        <span
-                          className={
-                            "mt-2 block text-sm leading-relaxed text-slate-gray line-clamp-3"
-                          }
-                        >
-                          {skill.description}
-                        </span>
-                      )}
-                      {skill.output && (
-                        <span className="mt-4 block border-t border-line pt-3 text-sm leading-relaxed text-navy">
-                          <span className="block text-[11px] font-bold uppercase tracking-widest text-gray-400">
-                            You walk away with
-                          </span>
-                          <span className="mt-1 block line-clamp-2">{skill.output}</span>
-                        </span>
-                      )}
-                      <span
-                        className="mt-4 flex items-center gap-1.5 text-sm font-semibold group-hover:gap-2.5 transition-all"
-                        style={{ color: level.colorDark ?? targetClub.colorDark }}
-                      >
-                        Read the instructions
-                        <LuArrowRight className="size-4" aria-hidden="true" />
-                      </span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
+          <SkillSection
+            key={skill.id}
+            club={club}
+            skill={skill}
+            index={index}
+            color={color}
+            ink={ink}
+          />
         );
       })}
-
-      <AppEnrollCta clubSlug={targetClub.slug} clubName={clubName} />
 
       <section className="bg-stage px-5 py-16 sm:px-6 md:py-20">
         <div className="mx-auto max-w-6xl">
           <GrowSkillsSection />
         </div>
       </section>
+
+      <AppEnrollCta clubSlug={targetClub.slug} clubName={clubName} />
     </div>
+  );
+}
+
+function SkillSection({
+  club,
+  skill,
+  index,
+  color,
+  ink,
+}: {
+  club: string;
+  skill: Skill;
+  index: number;
+  color: string;
+  ink: string;
+}) {
+  const Icon = skillIcon(skill.icon);
+  const imageRight = index % 2 === 1;
+  const points = (skill.requirements ?? []).filter((r) => r.text).slice(0, 3);
+
+  return (
+    <section
+      className="px-5 py-12 sm:px-6 md:py-16"
+      style={{ background: levelTint(color) }}
+    >
+      <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-14">
+        <div
+          className={`reveal relative aspect-[4/3] overflow-hidden rounded-xl shadow-[0_18px_42px_rgba(11,25,44,0.14)] ${
+            imageRight ? "md:order-2" : ""
+          }`}
+        >
+          <SkillPhoto skill={skill} fallback={shortTitle(skill.name)} />
+          <span
+            className="absolute bottom-4 left-4 grid size-11 place-items-center rounded-2xl text-xl shadow-sm"
+            style={{
+              background: `linear-gradient(135deg, ${color} 0%, ${ink} 100%)`,
+              color: "#ffffff",
+            }}
+          >
+            <Icon />
+          </span>
+        </div>
+
+        <div className="reveal text-center md:text-left">
+          <div className="flex items-baseline justify-center gap-4 md:justify-start">
+            <span
+              className="font-display text-4xl font-black leading-none md:text-5xl"
+              style={{ color: ink, opacity: 0.22 }}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p
+              className="text-xs font-semibold uppercase tracking-[0.2em]"
+              style={{ color: ink }}
+            >
+              {skill.type === "Compulsory" ? "Core skill" : "Elective"}
+            </p>
+          </div>
+          <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-navy md:text-4xl">
+            {skill.name}
+          </h3>
+          {skill.description && (
+            <p className="mt-3 text-sm leading-relaxed text-slate-gray md:text-base">
+              {skill.description}
+            </p>
+          )}
+          {points.length > 0 && (
+            <ul className="mt-5 space-y-3 text-left">
+              {points.map((point) => (
+                <li
+                  key={point.text}
+                  className="flex gap-3 text-sm leading-relaxed text-navy"
+                >
+                  <LuCircleCheck
+                    className="mt-0.5 shrink-0"
+                    style={{ color: ink }}
+                  />
+                  <span>{point.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link
+            href={`/${club}/skills/${skill.id}`}
+            className="link-chevron mt-6 text-sm font-semibold"
+            style={{ color: ink }}
+          >
+            Every requirement and criteria
+            <span className="sr-only"> for {skill.name}</span>
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -405,7 +377,7 @@ async function SkillsUnavailable({ clubSlug }: { clubSlug: string }) {
         style={clubVars}
         title={`${capitalize(clubSlug)} Skills`}
         mobileTitle="Skills"
-        tagline="Skills explained here. Skills worked in the app."
+        tagline="Learn it here. Lead it in the app."
         description="Read what each skill builds and how it is signed off, then enrol in the Relate app."
         meta={[{ label: "Club", value: capitalize(clubSlug) }]}
       />
