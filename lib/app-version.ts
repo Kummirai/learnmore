@@ -24,7 +24,7 @@ export type AppVersionInfo = {
     forceUpdate: boolean;
 };
 
-const LATEST_VERSION = "1.0.6";
+const LATEST_VERSION = "1.0.7";
 
 /** Release-asset URL for a given version — GitHub serves it as an attachment. */
 export const LATEST_APK_URL =
@@ -35,6 +35,6 @@ export const APP_VERSION: AppVersionInfo = {
     minSupportedVersion: "1.0.0",
     apkUrl: LATEST_APK_URL,
     releaseNotes:
-        "• Club Chat: realtime messaging with image sharing, @mentions, replies, reactions, drafts and push notifications\n• Club Chat: image posts now render without a colored bubble, like emoji-only messages\n• Club Chat: safer sending and message actions before the chat schema migration\n• Prayer Focus: per-session focus, history and badge screens, plus legacy data repair\n• Dashboard: member details, streak restore, growth charts and faster search\n• Onboarding: admin induction, task reasons, deep-linked notifications and daily Verse of the Day reminders\n• Web: refreshed home sections, club age labels and app download stats\n• General performance and stability fixes",
+        "• Club Chat redesigned after WhatsApp, with smoother scrolling, unread badges and Android bubble fixes\n• Club Chat now lives in the main tab bar, replacing the old Library\n• Smart Saver: a new nine-lesson Pulse savings course with readings and interactive activities\n• Stress & Emotional Wellbeing added as a skill, with a linked accountability partner\n• New Connection skill lessons on the shared skills engine\n• Pulse Partners: choose your goals, send and manage invitations, and track progress with your partner\n• Skill pages now show your linked partner's photos and per-level artwork\n• Board Minutes: attendance tracking, RSVPs and edit permissions\n• Club data now loads from club-specific endpoints, with a cleaner club hero\n• Publishing Library retired, plus faster partner polling, cached version checks and WebP skill images",
     forceUpdate: false,
 };
