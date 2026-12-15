@@ -24,7 +24,7 @@ export type AppVersionInfo = {
     forceUpdate: boolean;
 };
 
-const LATEST_VERSION = "1.0.7";
+const LATEST_VERSION = "1.0.8";
 
 /** Release-asset URL for a given version — GitHub serves it as an attachment. */
 export const LATEST_APK_URL =
@@ -35,6 +35,6 @@ export const APP_VERSION: AppVersionInfo = {
     minSupportedVersion: "1.0.0",
     apkUrl: LATEST_APK_URL,
     releaseNotes:
-        "• Club Chat redesigned after WhatsApp, with smoother scrolling, unread badges and Android bubble fixes\n• Club Chat now lives in the main tab bar, replacing the old Library\n• Smart Saver: a new nine-lesson Pulse savings course with readings and interactive activities\n• Stress & Emotional Wellbeing added as a skill, with a linked accountability partner\n• New Connection skill lessons on the shared skills engine\n• Pulse Partners: choose your goals, send and manage invitations, and track progress with your partner\n• Skill pages now show your linked partner's photos and per-level artwork\n• Board Minutes: attendance tracking, RSVPs and edit permissions\n• Club data now loads from club-specific endpoints, with a cleaner club hero\n• Publishing Library retired, plus faster partner polling, cached version checks and WebP skill images",
+        "• Change Club: see exactly what moves and what you lose before you switch, listed item by item\n• Prayer requests and help requests now have their own separate screens\n• Choose the app's home-screen icon from inside the app\n• Club Chat now scrolls smoothly, with older messages loading reliably\n• Admin: the member sheet shows the full dossier — profile, stats and activity\n• Admin: request counts by status, and you can only act on requests assigned to you\n• Request and prayer screens restyled with the brand gradient treatment\n• The app now opens straight onto the brand screen instead of a separate icon splash\n• Sharper vector launcher icons and splash artwork on Android and iOS",
     forceUpdate: false,
 };
