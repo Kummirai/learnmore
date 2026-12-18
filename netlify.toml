@@ -1,0 +1,11 @@
+# Netlify serves the exported PWA straight out of public/app, so any path with no
+# matching .html file — every dynamic route, since the export writes a literal
+# "[id].html" — lands on Next's 404 instead of the app shell. The /app/:path*
+# rewrite in next.config.ts never takes effect on the host, so the fallback for
+# deep links like /app/appraisal/<id> lives here. Existing files still win, so
+# per-route pages and the /app/_expo bundles load untouched, and Expo Router
+# resolves the route on the client.
+[[redirects]]
+  from = "/app/*"
+  to = "/app/index.html"
+  status = 200
